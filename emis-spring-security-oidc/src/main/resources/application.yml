@@ -1,0 +1,31 @@
+
+spring:
+  application:
+    name: emis-spring-security-oauth2
+  security:
+    oauth2:
+      # security oauth2 client 配置
+      client:
+        registration:
+          #授权码模式
+          emis-authorization-code-oidc:
+            provider: emis
+            client-id: 0cf9da02c48a963d912568be07d8a1f2
+            client-secret: 00b2c658a55bf512427241457c93d735
+            authorization-grant-type: authorization_code
+            redirect-uri: "http://127.0.0.1:8080/login/oauth2/code/${spring.security.oauth2.client.registration.emis-authorization-code-oidc.client-id}"
+            scope:
+              - openid
+              - email
+              - mobile
+              - profile
+            client-name: EMIS Client OIDC
+        provider:
+          emis:
+            issuer-uri: "https://linlan.net/emis/emis-console/api/v1/authorize/fattwe9x4kppcepmivb6xnvz8is3sg5v/oidc"
+  thymeleaf:
+    cache: false
+logging.level:
+  org.springframework.security: TRACE
+server:
+  port: 8080

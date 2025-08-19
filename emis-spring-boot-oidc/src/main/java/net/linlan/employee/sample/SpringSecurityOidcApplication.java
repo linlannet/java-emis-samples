@@ -1,0 +1,14 @@
+package net.linlan.employee.sample;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+
+@SpringBootApplication
+public class SpringSecurityOidcApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(SpringSecurityOidcApplication.class, args);
+    }
+
+}

@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>net.linlan.tools.samples</groupId>
+    <artifactId>java-emis-samples</artifactId>
+    <version>1.3.0</version>
+    <packaging>pom</packaging>
+    <description>EMIS 多身份集成平台应用示例</description>
+    <name>EMIS Intergration Samples</name>
+    <inceptionYear>2023</inceptionYear>
+
+    <modules>
+        <module>emis-spring-security-form</module>
+        <module>emis-spring-security-oidc</module>
+        <module>emis-spring-security-jwt</module>
+        <module>emis-spring-boot-oidc</module>
+
+    </modules>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <java.version>1.8</java.version>
+        <maven.version>3.1.0</maven.version>
+        <maven.compile.version>3.7.0</maven.compile.version>
+        <maven.source.version>3.3.1</maven.source.version>
+        <maven.javadoc.version>3.3.1</maven.javadoc.version>
+        <maven.pluging.version>3.8.3</maven.pluging.version>
+        <maven.pluging.annotations.version>3.6.1</maven.pluging.annotations.version>
+        <maven.tree.version>3.1.0</maven.tree.version>
+        <maven.gpg.version>3.1.0</maven.gpg.version>
+        <maven.sonatype.version>0.7.0</maven.sonatype.version>
+        <spring.boot.version>2.7.18</spring.boot.version>
+        <spring.version>5.3.31</spring.version>
+        <mybatis.version>3.5.12</mybatis.version>
+        <mybatis.spring.version>2.2.2</mybatis.spring.version>
+        <druid.version>1.2.23</druid.version>
+        <quartz.version>2.3.0</quartz.version>
+        <fastjson2.version>2.0.31</fastjson2.version>
+        <solr.version>8.2.0</solr.version>
+        <apache.poi.version>4.0.0</apache.poi.version>
+        <kaptcha.version>0.0.9</kaptcha.version>
+        <slf4j.version>1.7.32</slf4j.version>
+        <jedis.version>3.8.0</jedis.version>
+        <javax.servlet.version>3.1.0</javax.servlet.version>
+        <javax.validation.version>2.0.1.Final</javax.validation.version>
+
+        <linlan.plugin.version>2.3.12</linlan.plugin.version>
+        <linlan.tools.version>2.6.6</linlan.tools.version>
+
+    </properties>
+
+    <url>https://gitee.com/linlannet/java-emis-samples.git</url>
+    <licenses>
+        <license>
+            <name>Apache-2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+        </license>
+    </licenses>
+    <scm>
+        <url>https://gitee.com/linlannet/java-emis-samples</url>
+        <connection>scm:git:git://gitee.com/linlannet/java-emis-samples.git</connection>
+    </scm>
+    <developers>
+        <developer>
+            <id>linlan</id>
+            <name>linlan info</name>
+            <email>linlannet@163.com</email>
+            <organization>Linlan Corporation</organization>
+            <url>https://gitee.com/linlaninfo</url>
+            <roles>
+                <role>Member</role>
+            </roles>
+            <timezone>Asia/Beijing</timezone>
+        </developer>
+    </developers>
+
+    <dependencies>
+
+        <!-- 如需本地打包，拉取工具类 https://gitee.com/linlannet/java-tools-parent -->
+        <dependency>
+            <groupId>net.linlan.commons</groupId>
+            <artifactId>commons-core</artifactId>
+            <version>${linlan.tools.version}</version>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <finalName>${project.artifactId}</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven.compile.version}</version>
+                <configuration>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
+                    <encoding>UTF-8</encoding>
+                </configuration>
+            </plugin>
+            <!-- 为自动生成接口文档进行扩展 -->
+            <plugin>
+                <groupId>net.linlan.plugin</groupId>
+                <artifactId>java-plugin-doc-generate</artifactId>
+                <version>${linlan.plugin.version}</version>
+                <configuration>
+                    <!--指定生成文档的使用的配置文件,配置文件放在自己的项目中-->
+                    <configFile>./src/main/resources/smart-doc.json</configFile>
+                    <!--指定项目名称-->
+                    <projectName>api-doc</projectName>
+                    <!--smart-doc实现自动分析依赖树加载第三方依赖的源码，如果一些框架依赖库加载不到导致报错，这时请使用excludes排除掉-->
+                    <excludes>
+                        <!--格式为：groupId:artifactId;参考如下-->
+                        <exclude>org.springframework.boot:*</exclude>
+                    </excludes>
+                    <!--自1.0.8版本开始，插件提供includes支持,配置了includes后插件会按照用户配置加载而不是自动加载，因此使用时需要注意-->
+                    <!--smart-doc能自动分析依赖树加载所有依赖源码，原则上会影响文档构建效率，因此你可以使用includes来让插件加载你配置的组件-->
+                    <includes>
+                        <!--格式为：groupId:artifactId;参考如下-->
+                        <include>net.linlan.commons:commons-core</include>
+                    </includes>
+                </configuration>
+                <executions>
+                    <execution>
+                        <!--如果不需要在执行编译时启动smart-doc，则将phase注释掉-->
+                        <phase>compile</phase>
+                        <goals>
+                            <!--smart-doc提供了html、openapi、markdown等goal，可按需配置-->
+                            <goal>html</goal>
+                            <goal>markdown</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- 生成源代码包 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>${maven.source.version}</version>
+                <executions>
+                    <!-- 第一次执行 -->
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                        <phase>package</phase>
+                        <!-- 不指定分类器，生成默认的源代码 JAR 文件 -->
+                    </execution>
+                    <!-- 第二次执行 -->
+                    <execution>
+                        <id>attach-additional-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                        <phase>package</phase>
+                        <!-- 为第二次执行配置分类器 -->
+                        <configuration>
+                            <classifier>additional</classifier>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- 生成Java文档包 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>${maven.javadoc.version}</version>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- GPG 签名插件 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-gpg-plugin</artifactId>
+                <version>${maven.gpg.version}</version>
+                <executions>
+                    <execution>
+                        <!-- 绑定到 verify 阶段自动签名 -->
+                        <id>sign-artifacts</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>sign</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <keyname>0EC989C27692C7D4</keyname>
+                    <!-- 可选配置项 -->
+                    <gpgArguments>
+                        <arg>--pinentry-mode</arg>
+                        <arg>loopback</arg> <!-- 解决无终端环境下的密码输入问题 -->
+                    </gpgArguments>
+                </configuration>
+            </plugin>
+            <!-- 新版本 发布到 https://central.sonatype.org/ 需要采用如下插件 -->
+            <plugin>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <version>${maven.sonatype.version}</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <publishingServerId>sonatype-central</publishingServerId>
+                    <autoPublish>true</autoPublish>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <!-- 配置发布仓库 -->
+    <distributionManagement>
+        <snapshotRepository>
+            <id>sonatype-central</id>
+            <url>https://s01.oss.sonatype.org/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>sonatype-central</id>
+            <url>https://s01.oss.sonatype.org/service/local/staging/deploy/maven2/</url>
+        </repository>
+    </distributionManagement>
+
+</project>
